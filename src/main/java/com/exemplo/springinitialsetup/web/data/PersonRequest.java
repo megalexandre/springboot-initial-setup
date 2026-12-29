@@ -1,10 +1,15 @@
 package com.exemplo.springinitialsetup.web.data;
 
-import com.exemplo.springinitialsetup.core.model.Person;
+import java.util.List;
 
-public record PersonRequest(String name, String email) {
+import com.exemplo.springinitialsetup.core.model.Person;
+import com.exemplo.springinitialsetup.core.model.Phone;
+
+import jakarta.validation.Valid;
+
+public record PersonRequest(String name, String email, @Valid List<Phone> phones) {
 
     public Person toPerson() {
-        return new Person(name, email, 0);
+        return new Person(name, email, 0, phones);
     }
 }

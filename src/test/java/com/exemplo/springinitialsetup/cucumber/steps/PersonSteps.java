@@ -71,4 +71,10 @@ public class PersonSteps {
                 .expectBody()
                 .json(requestBody, JsonCompareMode.LENIENT);
     }
+
+    @Then("the location header should be present")
+    public void the_location_header_should_be_present() {
+        URI location = response.getResponseHeaders().getLocation();
+        assertThat(location).isNotNull();
+    }
 }

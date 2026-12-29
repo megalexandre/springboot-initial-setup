@@ -19,6 +19,7 @@ Feature: Save person - success
       }
       """
     And the saved person should be found at the returned location
+    And the location header should be present
 
   Scenario: Save a person with an empty phone list
     Given the following person payload:
@@ -92,3 +93,14 @@ Feature: Save person - success
       }
       """
     And the saved person should be found at the returned location
+
+  Scenario: save myself without phone
+    Given the following person payload:
+      """json
+      {
+        "name": "Davi Jr",
+        "email": "davi.junior@example.com"
+      }
+      """
+    When I save the person
+    Then the response status should be 201

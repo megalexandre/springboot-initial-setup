@@ -1,6 +1,8 @@
 {
   "name": "Java 21 (Spring Boot) Setup",
-  "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  //"image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "none",
@@ -9,12 +11,7 @@
     },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
-  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
-  "workspaceFolder": "${localWorkspaceFolder}",
-  "runArgs": [
-    "--tmpfs",
-    "/tmp:rw,exec,mode=1777"
-  ],
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "forwardPorts": [
     8080
   ],

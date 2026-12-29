@@ -36,6 +36,11 @@ public class CsvHttpMessageConverter extends AbstractHttpMessageConverter<Object
     }
 
     @Override
+    public boolean canWrite(Class<?> clazz, MediaType mediaType) {
+        return mediaType != null && super.canWrite(clazz, mediaType);
+    }
+
+    @Override
     protected Object readInternal(Class<?> clazz, HttpInputMessage inputMessage) {
         throw new HttpMessageNotReadableException("Leitura de CSV não suportada", inputMessage);
     }
