@@ -7,7 +7,7 @@ import com.exemplo.springinitialsetup.core.domain.Phone;
 
 import jakarta.validation.Valid;
 
-public record PersonRequest(String name, String email, @Valid List<Phone> phones) {
+public record PersonRequest(String name, String email, List<@Valid Phone> phones) {
 
     public Person toPerson() {
         return new Person(name, email, phones);

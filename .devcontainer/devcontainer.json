@@ -30,6 +30,7 @@
         "redhat.vscode-yaml",
         "EditorConfig.EditorConfig",
         "CucumberOpen.cucumber-official",
+        "HakkiEtem.cucumber-java-easy-runner",
         "anthropic.claude-code"
       ],
       "settings": {

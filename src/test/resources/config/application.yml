@@ -1,6 +1,14 @@
 spring:
+  main:
+    banner-mode: "off"
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:5432/springdb_test
   sql:
     init:
       mode: never
+logging:
+  structured:
+    format:
+      console: "" # desliga o JSON (ECS) nos testes
+  level:
+    root: warn

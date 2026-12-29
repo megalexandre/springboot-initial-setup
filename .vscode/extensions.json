@@ -2,6 +2,7 @@
   "recommendations": [
     "vscjava.vscode-java-pack",
     "vmware.vscode-boot-dev-pack",
-    "CucumberOpen.cucumber-official"
+    "CucumberOpen.cucumber-official",
+    "HakkiEtem.cucumber-java-easy-runner"
   ]
 }

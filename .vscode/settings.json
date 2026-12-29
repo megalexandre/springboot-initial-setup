@@ -6,6 +6,17 @@
   "cucumber.glue": [
     "src/test/java/**/*.java"
   ],
+  // As duas extensões de Cucumber registram .feature. A linguagem "cucumber" é a que tem cores e autocomplete
+  "files.associations": {
+    "*.feature": "cucumber"
+  },
+  // Botões de play e debug dentro do .feature (extensão Cucumber Java Easy Runner)
+  "cucumberJavaEasyRunner.enableCodeLens": true,
+  // A extensão não lê o glue do CucumberTest. Sem isto ela não acha a CucumberSpringConfiguration
+  "cucumberJavaEasyRunner.additionalGluePaths": [
+    "com.exemplo.springinitialsetup.cucumber"
+  ],
+  "cucumberJavaEasyRunner.vmArgs": "-Dcucumber.publish.quiet=true",
   "[cucumber]": {
     "editor.tabSize": 2,
     "editor.insertSpaces": true,
