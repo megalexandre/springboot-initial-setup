@@ -3,7 +3,7 @@ package com.exemplo.springinitialsetup.core.repository;
 import java.util.List;
 import java.util.Optional;
 
-import com.exemplo.springinitialsetup.core.model.Person;
+import com.exemplo.springinitialsetup.core.domain.Person;
 
 public interface PersonRepository {
 
@@ -11,6 +11,5 @@ public interface PersonRepository {
 
     List<Person> findAll();
 
-    /** Salva a pessoa e devolve o id gerado. */
     Long save(Person person);
 }

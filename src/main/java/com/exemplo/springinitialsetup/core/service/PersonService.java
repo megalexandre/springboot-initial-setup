@@ -5,41 +5,27 @@ import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
-import com.exemplo.springinitialsetup.core.model.Person;
-import com.exemplo.springinitialsetup.core.model.PersonFilter;
+import com.exemplo.springinitialsetup.core.domain.Person;
+import com.exemplo.springinitialsetup.core.domain.PersonFilter;
 import com.exemplo.springinitialsetup.core.repository.PersonRepository;
-
-import io.micrometer.core.instrument.Counter;
-import io.micrometer.core.instrument.MeterRegistry;
 
 @Service
 public class PersonService {
 
     private final PersonRepository repository;
-    private int counter = 0;
 
-    private final Counter personsCreated;
 
-    public PersonService(PersonRepository repository, MeterRegistry meterRegistry) {
+    public PersonService(PersonRepository repository) {
         this.repository = repository;
-        this.personsCreated = meterRegistry.counter("persons.created");
     }
 
     public Person findById(Long id) {
-        counter++;
-
-        Person person = repository.findPersonById(id)
+        return  repository.findPersonById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Person not found: " + id));
-
-        person = new Person(person.getName(), person.getEmail(), counter, person.getPhones());
-
-        return person;
     }
 
     public Long create(Person person) {
-        Long newId = repository.save(person);
-        personsCreated.increment();
-        return newId;
+        return repository.save(person);
     }
 
     public List<Person> search(PersonFilter filter) {
