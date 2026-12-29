@@ -16,7 +16,7 @@
   "cucumberJavaEasyRunner.additionalGluePaths": [
     "com.exemplo.springinitialsetup.cucumber"
   ],
-  "cucumberJavaEasyRunner.vmArgs": "-Dcucumber.publish.quiet=true",
+  "cucumberJavaEasyRunner.vmArgs": "-Dcucumber.publish.quiet=true -Dcucumber.plugin=com.exemplo.springinitialsetup.ColoredCucumberPlugin",
   "[cucumber]": {
     "editor.tabSize": 2,
     "editor.insertSpaces": true,

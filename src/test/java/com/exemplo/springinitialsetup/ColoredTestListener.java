@@ -15,9 +15,9 @@ import org.junit.platform.launcher.TestPlan;
  */
 public class ColoredTestListener implements TestExecutionListener {
 
-	private static final String RED = "31";
-	private static final String GREEN = "32";
-	private static final String YELLOW = "33";
+	static final String RED = "31";
+	static final String GREEN = "32";
+	static final String YELLOW = "33";
 	private static final String BOLD = "1";
 
 	private static final String PROJECT_PACKAGE = "com.exemplo.";
@@ -45,7 +45,7 @@ public class ColoredTestListener implements TestExecutionListener {
 			case ABORTED -> print(YELLOW, "  - " + test.getDisplayName() + " (abortado)");
 			case FAILED -> {
 				print(RED, "  ✘ " + test.getDisplayName());
-				result.getThrowable().ifPresent(this::printError);
+				result.getThrowable().ifPresent(ColoredTestListener::printError);
 			}
 		}
 	}
@@ -65,7 +65,7 @@ public class ColoredTestListener implements TestExecutionListener {
 		}
 	}
 
-	private void printError(Throwable error) {
+	static void printError(Throwable error) {
 		printIndented(error.toString());
 		Arrays.stream(error.getStackTrace())
 			.filter(frame -> frame.getClassName().startsWith(PROJECT_PACKAGE)
@@ -77,11 +77,11 @@ public class ColoredTestListener implements TestExecutionListener {
 		}
 	}
 
-	private void printIndented(String text) {
+	private static void printIndented(String text) {
 		text.lines().filter(line -> !line.isBlank()).forEach(line -> print(RED, "      " + line));
 	}
 
-	private void print(String color, String text) {
+	static void print(String color, String text) {
 		System.out.println("\u001B[" + color + "m" + text + "\u001B[0m");
 	}
 }
