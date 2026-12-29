@@ -79,6 +79,14 @@ mvn test
 
 Também dá para rodar os testes pela aba **Testing** (ícone de frasco) do VS Code.
 
+Os testes usam um banco próprio, o `springdb_test`, e criam os dados com a `PersonFactory`. O seed (`seed-dev.sql`) só roda na aplicação.
+
+O `springdb_test` é criado junto com o volume do Postgres. Se o seu volume já existia, crie o banco uma vez, a partir do host:
+
+```bash
+docker exec spring-initial-setup_devcontainer-db-1 createdb -U postgres springdb_test
+```
+
 ### Testes de integração com Cucumber
 
 Os cenários ficam em `src/test/resources/features/**/*.feature`. Eles rodam contra a aplicação inteira, que sobe numa porta aleatória.

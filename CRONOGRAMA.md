@@ -15,20 +15,13 @@
 
 ## 3. Web / APIs REST
 
-- `@RestController`, os mapeamentos e `@PathVariable`, `@RequestParam` e `@RequestBody`.
-- `ResponseEntity` e status HTTP corretos (201 Created, 204, 404).
-- **Content negotiation:** `consumes`, `produces` e `HttpMessageConverter`, o que você acabou de estudar.
 - **Tratamento de erros:** `@RestControllerAdvice`, `@ExceptionHandler` e `ProblemDetail` (RFC 9457).
-- **Validação:** Bean Validation, com `@Valid`, `@NotBlank`, `@Email` e afins.
-- **DTOs vs entidades:** o seu `PersonResponse` é um exemplo de DTO.
-- **Documentação:** OpenAPI e Swagger com springdoc.
 
 ## 4. Persistência
 
-- **Spring Data JPA:** entidades, repositórios e query methods (`findByEmail`).
-- **Relacionamentos:** `@OneToMany` e `@ManyToOne`, lazy vs eager e o problema do N+1.
 - **Transações:** `@Transactional`, propagação e rollback.
-- **Migrações:** Flyway ou Liquibase.
+- **Relacionamentos:** `@OneToMany` e `@ManyToOne`, lazy vs eager e o problema do N+1.
+- **Spring Data JPA:** entidades, repositórios e query methods (`findByEmail`).
 - **Paginação e ordenação:** `Pageable`.
 
 ## 5. Testes

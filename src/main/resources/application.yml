@@ -2,7 +2,7 @@ spring:
   application:
     name: spring-initial-setup
   datasource:
-    url: jdbc:postgresql://localhost:5432/springdb
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/springdb
     username: postgres
     password: postgres
   jpa:
@@ -12,7 +12,7 @@ spring:
   sql:
     init:
       mode: always
-      data-locations: classpath:seed/seed-test.sql,classpath:seed/seed-dev.sql
+      data-locations: classpath:seed/seed-dev.sql
 management:
   endpoint:
     health:

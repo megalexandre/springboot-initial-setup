@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.exemplo.springinitialsetup.core.domain.Person;
 import com.exemplo.springinitialsetup.core.domain.PersonFilter;
+import com.exemplo.springinitialsetup.core.domain.PersonNotFoundException;
 import com.exemplo.springinitialsetup.core.repository.PersonRepository;
 
 @Service
@@ -20,8 +21,8 @@ public class PersonService {
     }
 
     public Person findById(Long id) {
-        return  repository.findPersonById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Person not found: " + id));
+        return repository.findPersonById(id)
+                .orElseThrow(() -> new PersonNotFoundException(id));
     }
 
     public Long create(Person person) {

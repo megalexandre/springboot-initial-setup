@@ -1,5 +1,9 @@
 package com.exemplo.springinitialsetup;
 
+import static com.exemplo.springinitialsetup.PersonFactory.person;
+import static com.exemplo.springinitialsetup.PersonFactory.phone;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
@@ -9,6 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
+import com.exemplo.springinitialsetup.resources.PersonJpaRepository;
+import com.exemplo.springinitialsetup.resources.entity.PersonEntity;
+
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
 class PersonControllerTest {
@@ -16,19 +23,61 @@ class PersonControllerTest {
 	@Autowired
 	RestTestClient client;
 
+	@Autowired
+	PersonJpaRepository repository;
+
+	private PersonEntity john;
+
+	@BeforeEach
+	void setUp() {
+		repository.deleteAll();
+		john = repository.save(person().name("John Doe").email("john.doe@example.com")
+			.phones(phone("11987654321", true)).build());
+		repository.save(person().name("Maria Silva").email("maria.silva@example.com").build());
+	}
+
 	@Test
 	void shouldReturnPerson() {
-		client.get().uri("/api/person/1")
+		client.get().uri("/api/person/" + john.getId())
 			.exchange()
 			.expectStatus().isOk()
 			.expectBody()
 			.jsonPath("$.name").isEqualTo("John Doe")
-			.jsonPath("$.email").isEqualTo("john.doe@example.com");
+			.jsonPath("$.email").isEqualTo("john.doe@example.com")
+			.jsonPath("$.phones.length()").isEqualTo(1)
+			.jsonPath("$.phones[0].number").isEqualTo("11987654321");
+	}
+
+	@Test
+	void shouldReturnNotFoundWhenPersonDoesNotExist() {
+		client.get().uri("/api/person/99999")
+			.exchange()
+			.expectStatus().isNotFound()
+			.expectBody()
+			.jsonPath("$.status").isEqualTo(404)
+			.jsonPath("$.errors[0].field").isEqualTo("id")
+			.jsonPath("$.errors[0].message").isEqualTo("Person not found: 99999");
+	}
+
+	@Test
+	void shouldReturnNotFoundAsXmlWhenPersonDoesNotExist() {
+		client.get().uri("/api/person/99999")
+			.accept(MediaType.APPLICATION_XML)
+			.exchange()
+			.expectStatus().isNotFound();
+	}
+
+	@Test
+	void shouldReturnNotFoundAsCsvWhenPersonDoesNotExist() {
+		client.get().uri("/api/person/99999")
+			.accept(MediaType.parseMediaType("text/csv"))
+			.exchange()
+			.expectStatus().isNotFound();
 	}
 
 	@Test
 	void shouldReturnPersonAsXml() {
-		client.get().uri("/api/person/1")
+		client.get().uri("/api/person/" + john.getId())
 			.accept(MediaType.APPLICATION_XML)
 			.exchange()
 			.expectStatus().isOk()
@@ -39,7 +88,7 @@ class PersonControllerTest {
 
 	@Test
 	void shouldReturnPersonAsCsv() {
-		client.get().uri("/api/person/1")
+		client.get().uri("/api/person/" + john.getId())
 			.accept(MediaType.parseMediaType("text/csv"))
 			.exchange()
 			.expectStatus().isOk()

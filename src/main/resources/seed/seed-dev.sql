@@ -1,5 +1,9 @@
-INSERT INTO person (name, email, counter)
-SELECT f || ' ' || l, lower(f || '.' || l) || '@example.com', 0
+INSERT INTO person (name, email) VALUES
+  ('John Doe', 'john.doe@example.com'),
+  ('Maria Silva', 'maria.silva@example.com');
+
+INSERT INTO person (name, email)
+SELECT f || ' ' || l, lower(f || '.' || l) || '@example.com'
 FROM unnest(ARRAY['Ana','Bruno','Carla','Daniel','Elisa','Fabio','Gabriela','Hugo','Isabela','Jorge',
                   'Karina','Lucas','Marina','Nelson','Olivia','Paulo','Renata','Sergio','Tatiana','Vitor']) AS f
 CROSS JOIN unnest(ARRAY['Almeida','Barbosa','Cardoso','Dias','Ferreira','Gomes','Lima','Moreira','Ribeiro','Souza']) AS l;

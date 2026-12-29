@@ -3,25 +3,10 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Application",
-      "request": "launch",
-      "mainClass": "com.exemplo.springinitialsetup.Application",
-      "projectName": "com.exemplo-spring-initial-setup"
-    },
-    {
-      "type": "java",
       "name": "Spring Boot - Application",
       "request": "launch",
       "mainClass": "com.exemplo.springinitialsetup.Application",
       "projectName": "spring-initial-setup"
     },
-    {
-      "type": "java",
-      "name": "Cucumber - Debug feature atual",
-      "request": "attach",
-      "hostName": "localhost",
-      "port": 5005,
-      "preLaunchTask": "Cucumber: debug feature atual (aguarda na porta 5005)"
-    }
   ]
 }

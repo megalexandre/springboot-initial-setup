@@ -2,7 +2,13 @@ services:
   app:
     image: mcr.microsoft.com/devcontainers/java:21-bookworm
     command: sleep infinity
-    network_mode: service:db
+    # Só para Podman rootless: definido em .devcontainer/.env (não versionado). Vazio no Docker.
+    userns_mode: "${DEVCONTAINER_USERNS:-}"
+    depends_on:
+      - db
+    environment:
+      # O banco fica em outro container: o host é "db", não "localhost"
+      DB_HOST: db
     volumes:
       - ../..:/workspaces:cached
     tmpfs:
@@ -17,6 +23,8 @@ services:
       POSTGRES_DB: springdb
     volumes:
       - postgres-data:/var/lib/postgresql/data
+      # Só roda quando o volume é criado do zero
+      - ./create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
 
 volumes:
   postgres-data:
